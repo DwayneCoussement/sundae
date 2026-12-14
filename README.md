@@ -52,6 +52,8 @@ This writes project-relative paths to `.sundae/config.json`, which can be checke
 
 In **Settings → Agents & CLI**, **Set Up Coding Agents…** adds Sundae's MCP server to Claude Code, Codex, Gemini CLI and Cursor, and installs a skill that teaches them the loop. Restart any agent session that was already open.
 
+Keep one Sundae installation in Applications and use its installed CLI for every workspace. CLI and MCP sessions share the running app, so another Sundae app copy is unnecessary.
+
 | Tool | What it does |
 | --- | --- |
 | `preview_show` | Opens a file's preview and answers with the screen |
