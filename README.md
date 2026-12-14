@@ -35,9 +35,24 @@ Sundae shows the `#Preview` blocks in your SwiftUI and UIKit code on a real iOS 
 
 Sundae needs Xcode installed with an iOS 18 or later Simulator runtime. Xcode doesn't need to be running.
 
+## Choose a project in a monorepo
+
+When a preview belongs to a Swift package nested inside an app workspace, source-file discovery can select a package library scheme that does not build every module imported by the preview. Pin the app workspace and an initial preview file from the repository root:
+
+```sh
+sundae setup --project-path MyApp.xcworkspace \
+  --swift-file Packages/MyKit/Sources/MyView.swift \
+  --non-interactive
+sundae daemon restart
+```
+
+This writes project-relative paths to `.sundae/config.json`, which can be checked in and shared with coding agents. Restart the daemon after changing this configuration so an existing CLI or MCP session stops using its previous project build. You can review the selected scheme and configuration in **Workspace Build Settings** beside the canvas.
+
 ## Use it with coding agents
 
 In **Settings → Agents & CLI**, **Set Up Coding Agents…** adds Sundae's MCP server to Claude Code, Codex, Gemini CLI and Cursor, and installs a skill that teaches them the loop. Restart any agent session that was already open.
+
+Keep one Sundae installation in Applications and use its installed CLI for every workspace. CLI and MCP sessions share the running app, so another Sundae app copy is unnecessary.
 
 | Tool | What it does |
 | --- | --- |
